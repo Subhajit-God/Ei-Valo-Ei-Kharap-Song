@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ei Valo Ei Kharap – Lyrics</title>
+
+  <!-- Bengali-friendly font -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Serif Bengali", serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Rain animation */
+    .rain {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        rgb(4, 89, 248) 0px,
+        rgb(3, 163, 255) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      animation: rain 0.5s linear infinite;
+    }
+
+    @keyframes rain {
+      from { background-position: 0 0; }
+      to { background-position: 0 100%; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: auto;
+      padding: 32px 20px 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 4px;
+      font-size: 2.2rem;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 20px;
+      font-weight: normal;
+      color: #ffd6e7;
+    }
+
+    audio {
+      width: 100%;
+      margin: 16px 0 28px;
+    }
+
+    .lyrics {
+      font-size: 1.15rem;
+      line-height: 1.9;
+      text-align: center;
+      min-height: 260px;
+      white-space: pre-line;
+    }
+
+    .cursor::after {
+      content: "|";
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    footer {
+      margin-top: auto;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #cccccc;
+      padding-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      .lyrics { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="rain"></div>
+
+  <div class="container">
+    <h1>এই ভালো, এই খারাপ</h1>
+    <h2>Ei Valo Ei Kharap</h2>
+
+    <!-- AUDIO PLAYER -->
+    <!-- Replace song.mp3 with your actual audio file -->
+    <audio id="audio" controls>
+      <source src="Ei Valo Ei Kharap.mp3" type="audio/mp3">
+      Your browser does not support the audio element.
+    </audio>
+
+    <!-- LYRICS OUTPUT -->
+    <div id="lyrics" class="lyrics cursor"></div>
+
+    <footer>
+      © Lyrics Page • Audio & animation demo
+    </footer>
+  </div>
+
+  <script>
+    /* Lyrics lines with timing (seconds)
+       You can fine-tune time values to perfectly sync */
+    const lyricsData = [
+      { time: 0, text: "এই ভালো, এই খারাপ ও প্রেম মানে মিষ্টি পাপ" },
+      { time: 4, text: "চলো মানে মানে দিয়ে ফেলি ডুব" },
+      { time: 8, text: "তুমি-আমি মিলে" },
+
+      { time: 12, text: "দু'জনেই মনটাকে ও বেঁধে ফেলি সাতপাকে" },
+      { time: 17, text: "চলো ছোটোখাটো করি ভুলচুক" },
+      { time: 21, text: "তুমি-আমি মিলে" },
+
+      { time: 26, text: "সাজিয়েছি ছোট্ট একফালি সুখ" },
+      { time: 30, text: "রাজি আছি, আজকে বৃষ্টি নামুক" },
+      { time: 35, text: "তুমি আমি ভিজব দু'জনে খুব ভরসা দিলে" }
+    ];
+
+    const audio = document.getElementById("audio");
+    const lyricsEl = document.getElementById("lyrics");
+
+    let currentLine = 0;
+    let typingInterval;
+
+    function typeLine(text) {
+      lyricsEl.textContent = "";
+      let i = 0;
+      clearInterval(typingInterval);
+
+      typingInterval = setInterval(() => {
+        if (i < text.length) {
+          lyricsEl.textContent += text.charAt(i);
+          i++;
+        } else {
+          clearInterval(typingInterval);
+        }
+      }, 60);
+    }
+
+    audio.addEventListener("timeupdate", () => {
+      if (currentLine < lyricsData.length - 1 &&
+          audio.currentTime >= lyricsData[currentLine + 1].time) {
+        currentLine++;
+        typeLine(lyricsData[currentLine].text);
+      }
+    });
+
+    audio.addEventListener("play", () => {
+      currentLine = 0;
+      typeLine(lyricsData[0].text);
+    });
+  </script>
+
+</body>
+</html>
